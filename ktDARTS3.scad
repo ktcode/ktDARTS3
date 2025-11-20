@@ -15,7 +15,7 @@ FL=43;
 HD=9.2;
 WD=9.2;
 YD=5.5;
-CD=1.5;
+MG=6+0.3;
 
 TXD=(th+1)+PL+BL+SL+FL+(1+th);
 TYD=(th+YD+WD)+WD*4+th;
@@ -44,9 +44,9 @@ translate([PL+BL+SL+FL+1, -YD, 9/2]) rotate([0, 180+13.5, 0]) remover();
 
 
 
-//futa();
+futa();
 
-darts_base();
+//darts_base();
 
 
 
@@ -60,7 +60,6 @@ difference()
     {
         //hako
         translate([-(th+1), -(th+YD+WD), -th]) gawa();
-        translate([-(th+1), -(th+YD+WD), -th-CD]) cube([TXD, TYD, CD]); //for card
         
         //darts_dai
         translate([FL, WD-(th+(BW/2)), 0]) cube([SL+BL+PL-FL, th+(BW/2)+WD*2+(BW/2)+th, HD]);
@@ -124,27 +123,22 @@ difference()
     //translate([-(th+1), -(th+YD+WD)+TYD-4.5/2, -th+4.5/2]) rotate([0, 90, 0]) cylinder(h=th+1+FL, r=1.5/2, $fn=100);
     
     //kado
-    translate([-(th+1)-2.5, -(th+YD+WD)-2.5, -th+(TZD+th)/2-gap1-CD]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2+CD], center=true);
-    translate([-(th+1)+TXD+2.5, -(th+YD+WD)-2.5, -th+(TZD+th)/2-gap1-CD]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2+CD], center=true);
-    translate([-(th+1)+TXD+2.5, -(th+YD+WD)+TYD+2.5, -th+(TZD+th)/2-gap1-CD]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2+CD], center=true);
-    translate([-(th+1)-2.5, -(th+YD+WD)+TYD+2.5, -th+(TZD+th)/2-gap1-CD]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2], center=true);
+    translate([-(th+1)-2.5, -(th+YD+WD)-2.5, -th+(TZD+th)/2-gap1]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2], center=true);
+    translate([-(th+1)+TXD+2.5, -(th+YD+WD)-2.5, -th+(TZD+th)/2-gap1]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2], center=true);
+    translate([-(th+1)+TXD+2.5, -(th+YD+WD)+TYD+2.5, -th+(TZD+th)/2-gap1]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2], center=true);
+    translate([-(th+1)-2.5, -(th+YD+WD)+TYD+2.5, -th+(TZD+th)/2-gap1]) rotate([0, 0, 45]) cube([10, 10, TZD+th+gap2], center=true);
     //translate([-(th+1)+TXD/2-gap1, -(th+YD+WD)-2.5, -th-2.5-CD]) rotate([45, 0, 0]) cube([TXD+gap2, 10, 10], center=true);
     //translate([-(th+1)+TXD/2-gap1, -(th+YD+WD)+TYD+2.5, -th-2.5-CD]) rotate([45, 0, 0]) cube([TXD+gap2, 10, 10], center=true);
-    translate([-(th+1)-2.5, -(th+YD+WD)+TYD/2-gap1, -th-2.5-CD]) rotate([0, 45, 0]) cube([10, TYD+gap2, 10], center=true);
-    translate([-(th+1)+TXD+2.5, -(th+YD+WD)+TYD/2-gap1, -th-2.5-CD]) rotate([0, 45, 0]) cube([10, TYD+gap2, 10], center=true);
+    translate([-(th+1)-2.5, -(th+YD+WD)+TYD/2-gap1, -th-2.5]) rotate([0, 45, 0]) cube([10, TYD+gap2, 10], center=true);
+    translate([-(th+1)+TXD+2.5, -(th+YD+WD)+TYD/2-gap1, -th-2.5]) rotate([0, 45, 0]) cube([10, TYD+gap2, 10], center=true);
 
     //mag
-    translate([-1-1+PL+BL+SL+FL+1+th-4-1, -(th+YD+WD)+(6+0.3)/2+(6+0.5)+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.3)/2, $fn=100);
-    #translate([-1-1+PL+BL+SL+FL+1+th-4, -(th+YD+WD)+(6+0.3)/2+th, -th+TZD-((6+0.2)+th/2)-0.2]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.2)/2, $fn=100);
-    translate([-(th+1)+TXD-th-4, -(th+YD+WD)-13+7+th+11.5, HD*2-8]) cube([4, 13, 8]);
-    
-    //card
-    #translate([TXD-86-9, -(th+YD+WD), -(1+1.5)-1])
-    {
-        translate([0, 0-gap1, 1]) cube([86, TYD+gap2, 1.5]);
-        translate([5/2, 0-gap1, 0-gap1]) cube([86-5, TYD+gap2, 1+gap2]);
-        translate([0, 7/2, 0-gap1]) cube([86, TYD-7, 1+gap2]);
-    }
+    //translate([-1-1+PL+BL+SL+FL+1+th-4-1, -(th+YD+WD)+(6+0.3)/2+(6+0.5)+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.3)/2, $fn=100);
+    //#translate([-1-1+PL+BL+SL+FL+1+th-4, -(th+YD+WD)+(6+0.3)/2+th, -th+TZD-((6+0.2)+th/2)-0.2]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.2)/2, $fn=100);
+    //translate([-(th+1)+TXD-th-4, -(th+YD+WD)-13+7+th+11.5, HD*2-8]) cube([4, 13, 8]);
+
+    #translate([1, -(th+YD+WD)+MG/2+1, -th+TZD-3-0.3-3]) cylinder(h=3+gap1, r=MG/2, $fn=100);
+    translate([-(th+1), -(th+YD+WD), -th+TZD-3-0.3]) cube([MG+1*2+0.5, MG+1*2+0.5, 10]);
 
     
     /*
@@ -173,7 +167,7 @@ difference()
         translate([2.6+(FL*0.74)*3, -YD-5, 0]) rotate([0, 0, 180+16]) cube([17-1.8, 5.7, HD*2+th]);
 
         translate([2.6+(FL*0.74)*0+3.35, -YD+5+4.6, 0]) rotate([0, 0, 180+49]) translate([0, -6.2, 0]) cube([17-1.8, 6.2, HD-1.4]);
-        translate([2.6+(FL*0.74)*0+3.35, -YD-5-4.6, 0]) rotate([0, 0, 180-49]) cube([17-1.8, 6.2, HD-1.4]);
+        translate([2.6+(FL*0.74)*0+3.35, -YD-5-4.6, 0]) rotate([0, 0, 180-49]) cube([17-1.8, 6.2, -th+TZD-3-0.3]); //HD-1.4]);
 
     }
     translate([-(th+1), WD-(th+(BW/2))+th-0.5, -th]) cube([TXD, 10, TZD+gap1,]);
@@ -187,6 +181,10 @@ difference()
     
     //kado
     translate([-(th+1)+TXD/2-gap1, -(th+YD+WD)-2.5, -th+TZD+th+2.5]) rotate([45, 0, 0]) cube([TXD+gap2, 10, 10], center=true);
+
+    //mag
+    #translate([1, -(th+YD+WD)+MG/2+1, -th+TZD-3-0.3-3]) cylinder(h=3+gap1, r=MG/2, $fn=100);
+    translate([-(th+1), -(th+YD+WD), -th+TZD-3-0.3]) cube([MG+1*2+0.5, MG+1*2+0.5, 10]);
 
 }
 }
@@ -208,21 +206,24 @@ difference()
         translate([FL, WD-th, HD+BWD/2]) cube([SL+BL+PL-FL, th+WD*2+th, HD-BWD/2]);
 
         //hinge
-        translate([-(th+1)+th+1+5+2/2, -(th+YD+WD)+TYD-((2.4+1)+2)/2, -th+((2.4+1)+2)/2]) rotate([0, 90, 0]) cylinder(h=30-2, r=(((2.4+1)+2)-0.3)/2, $fn=100);
-        translate([-(th+1), -(th+YD+WD)+TYD-th, HD+0.5]) cube([TXD, th, HD+th-0.5]);
-        translate([-(th+1)+th+1+5+2/2, -(th+YD+WD)+TYD-th, 0-0.3]) cube([30-2, th, HD+0.3+0.5]);
-
-        translate([-(th+1)+th+1+FL+2/2, -(th+YD+WD)+TYD-((2.4+1)+2)/2, -th+((2.4+1)+2)/2]) rotate([0, 90, 0]) cylinder(h=30-2, r=(((2.4+1)+2)-0.3)/2, $fn=100);
-        translate([-(th+1)+th+1+FL+2/2, -(th+YD+WD)+TYD-th, 0-0.3]) cube([30-2, th, HD+0.3+0.5]);
+        //translate([-(th+1)+th+1+FL+2/2, -(th+YD+WD)+TYD-((2.4+1)+2)/2, -th+((2.4+1)+2)/2]) rotate([0, 90, 0]) cylinder(h=30-2, r=(((2.4+1)+2)-0.3)/2, $fn=100);
+        //translate([-(th+1)+th+1+FL+2/2, -(th+YD+WD)+TYD-th, 0-0.3]) cube([30-2, th, HD+0.3+0.5]);
         //side
+        translate([-(th+1), -(th+YD+WD)+TYD-th, HD+0.5]) cube([TXD, th, HD+th-0.5]);
         translate([-(th+1), -(th+YD+WD)+TYD-th-1.9+0.2, HD+0.5]) rotate([45, 0, 0]) cube([th, 13, 13]);
         translate([-(th+1), -(th+YD+WD)+TYD-th-1.9+0.2, HD+0.5]) cube([th, th+1.9, HD+th]);
         translate([-(th+1)+TXD-th, -(th+YD+WD)+TYD-th-1.9+0.2, HD+0.5]) rotate([45, 0 ,0]) cube([th, 13, 13]);
         translate([-(th+1)+TXD-th, -(th+YD+WD)+TYD-th-1.9+0.2, HD+0.5]) cube([th, th+1.9, HD+th]);
         
         //mag
-        translate([-1-1+PL+BL+SL+FL+1+th-4, -(th+YD+WD)+(6+0.3)/2+(6+0.5)+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3+1, r=(6+0.3+2.2)/2, $fn=100);
-        translate([-1-1+PL+BL+SL+FL+1+th-4-4, -(th+YD+WD)+(6+0.3)/2+(6+0.5)-4+th, -th+TZD-4-4]) translate([(6+th)/2, 0, (6+th)/2+0.3*2])  cube([4, 8, 4]);
+        //translate([-1-1+PL+BL+SL+FL+1+th-4, -(th+YD+WD)+(6+0.3)/2+(6+0.5)+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3+1, r=(6+0.3+2.2)/2, $fn=100);
+        //translate([-1-1+PL+BL+SL+FL+1+th-4-4, -(th+YD+WD)+(6+0.3)/2+(6+0.5)-4+th, -th+TZD-4-4]) translate([(6+th)/2, 0, (6+th)/2+0.3*2])  cube([4, 8, 4]);
+        
+        translate([-(th+1), -(th+YD+WD), -th+TZD-3]) cube([MG+1*2+0.5, MG+1*2+0.5, 3]);
+        translate([-(th+1), -(th+YD+WD)+TYD-(MG+1*2+0.5), HD+0.5]) cube([MG+1*2+0.5, MG+1*2+0.5, HD]);
+        translate([-(th+1)+TXD-(MG+1*2+0.5), -(th+YD+WD), -th+TZD-3]) cube([MG+1*2+0.5, MG+1*2+0.5, 3]);
+        translate([-(th+1)+TXD-(MG+1*2+0.5), -(th+YD+WD)+TYD-(MG+1*2+0.5), HD+0.5]) cube([MG+1*2+0.5, MG+1*2+0.5, HD]);
+
     }
 
     //jiku
@@ -236,9 +237,7 @@ difference()
     translate([0, WD+WD*0, HD]) darts_diff();
     
     //hinge
-    #translate([-(th+1)+th+1+5+0.3/2, -(th+YD+WD)+TYD-((2.4+1)+2)/2, -th+((2.4+1)+2)/2]) rotate([0, 90, 0]) cylinder(h=30-0.3, r=(2.4+1)/2, $fn=100);
-
-    #translate([-(th+1)+th+1+FL+0.3/2, -(th+YD+WD)+TYD-((2.4+1)+2)/2, -th+((2.4+1)+2)/2]) rotate([0, 90, 0]) cylinder(h=30-0.3, r=(2.4+1)/2, $fn=100);
+    //#translate([-(th+1)+th+1+FL+0.3/2, -(th+YD+WD)+TYD-((2.4+1)+2)/2, -th+((2.4+1)+2)/2]) rotate([0, 90, 0]) cylinder(h=30-0.3, r=(2.4+1)/2, $fn=100);
 
     //stand
     translate([2.6+(FL*0.74)*1, -YD-5, 0]) rotate([0, 0, 180+36]) cube([10, 5.7+3, HD*2+th+gap1]);
@@ -273,19 +272,28 @@ difference()
     translate([-(th+1)+TXD/2-gap1, -(th+YD+WD)-2.5, -th+TZD+th+2.5]) rotate([45, 0, 0]) cube([TXD+gap2, 10, 10], center=true);
 
     //point
-    for (a =[0:1:5])
-    {
-    translate([20+2+(12*a), WD-th-gap1, HD+BWD/2-gap1]) cube([10, th+WD*2+th+gap2, HD-BWD/2+gap1]);
-    }
+    //for (a =[0:1:5])
+    //{
+    //translate([20+2+(12*a), WD-th-gap1, HD+BWD/2-gap1]) cube([10, th+WD*2+th+gap2, HD-BWD/2+gap1]);
+    //}
     
     //mag
-    #translate([-1-1+PL+BL+SL+FL+1+th-4-1, -(th+YD+WD)+(6+0.3)/2+(6+0.5)+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.3)/2, $fn=100);
-    #translate([-1-1+PL+BL+SL+FL+1+th-4, -(th+YD+WD)+(6+0.3)/2+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.2)/2, $fn=100);
-    translate([-(th+1)+TXD-th-4, -(th+YD+WD)-13+7+th, HD*2-13]) cube([4, 13, 13]);
-    
+    //#translate([-1-1+PL+BL+SL+FL+1+th-4-1, -(th+YD+WD)+(6+0.3)/2+(6+0.5)+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.3)/2, $fn=100);
+    //#translate([-1-1+PL+BL+SL+FL+1+th-4, -(th+YD+WD)+(6+0.3)/2+th, -th+TZD-((6+0.2)+th/2)]) translate([(6+th)/2, 0, (6+th)/2]) rotate([0, -90, 0]) cylinder(h=3, r=(6+0.2)/2, $fn=100);
+    //translate([-(th+1)+TXD-th-4, -(th+YD+WD)-13+7+th, HD*2-13]) cube([4, 13, 13]);
 
+    #translate([1, -(th+YD+WD)+MG/2+1, -th+TZD-3]) cylinder(h=3+gap1, r=MG/2, $fn=100);
+    translate([-(th+1)+(MG+1*2+0.5), -(th+YD+WD)+(MG+1*2+0.5), -th+TZD-3+3/2]) rotate([0, 0, 45]) cube([MG+1*2+0.5, MG+1*2+0.5, 3], center=true);
+
+    #translate([1, -(th+YD+WD)+TYD-(MG+1*2+0.5)/2, HD+0.5]) cylinder(h=3+gap1, r=MG/2, $fn=100);
+    translate([-(th+1)+(MG+1*2+0.5), -(th+YD+WD)+TYD-(MG+1*2+0.5), -th+TZD-HD/2]) rotate([0, 0, 45]) cube([MG+1*2+0.5, MG+1*2+0.5, HD], center=true);
+
+    #translate([-(th+1)+TXD-1-MG/2, -(th+YD+WD)+MG/2+1, -th+TZD-3]) cylinder(h=3+gap1, r=MG/2, $fn=100);
+    #translate([-(th+1)+TXD-(MG+1*2+0.5), -(th+YD+WD)+(MG+1*2+0.5), -th+TZD-3+3/2]) rotate([0, 0, 45]) cube([MG+1*2+0.5, MG+1*2+0.5, 3], center=true);
     
-    
+    #translate([-(th+1)+TXD-1-MG/2, -(th+YD+WD)+TYD-1-MG/2, HD+0.5]) cylinder(h=3+gap1, r=MG/2, $fn=100);
+    translate([-(th+1)+TXD-(MG+1*2+0.5), -(th+YD+WD)+TYD-(MG+1*2+0.5), -th+TZD-HD/2]) rotate([0, 0, 45]) cube([MG+1*2+0.5, MG+1*2+0.5, HD], center=true);
+
     
     //#translate([7, -200+42, -100]) cube([200, 200, 200,]);
 }
